@@ -17,8 +17,8 @@
         <Wpf:WebView2 Grid.Column="0" Name="webView" Height="700" Width="900" VerticalAlignment="Center" HorizontalAlignment="Center" d:Visibility="Collapsed" />
 
         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-            <Button Content="Test 1" Height="97" Width="260" Click="Button_Test_1" FontSize="36" Margin="5" />
-            <Button Content="Test 2" Height="97" Width="260" Click="Button_Test_2" FontSize="36" Margin="5" />
+            <Button Content="Show Alert" Height="97" Width="260" Click="Button_Show_Alert" FontSize="36" Margin="5" />
+            <Button Content="Clear Message" Height="97" Width="260" Click="Button_Clear_Message" FontSize="36" Margin="5" />
         </StackPanel>
     </Grid>
 </Window>

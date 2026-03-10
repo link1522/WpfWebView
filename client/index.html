@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebView client</title>
+    <style>
+      body {
+        background: gray;
+      }
+
+      .btn {
+        background: white;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div>
+      <input id="message" type="text" />
+      <button id="showMessageBoxBtn" class="btn">Show Message Box</button>
+    </div>
+
+    <script>
+      const showMessageBoxBtnEl = document.querySelector('#showMessageBoxBtn')
+      const messageEl = document.querySelector('#message')
+
+      showMessageBoxBtnEl.addEventListener('click', () => {
+        const message = messageEl.value
+        if (!message) return
+        window.chrome.webview.hostObjects.bridge.ShowMessageBox(message)
+      })
+
+      const commandHandlers = {
+        'show-alert': data => {
+          window.alert(data.message)
+        },
+        'clear-message': data => {
+          messageEl.value = ''
+        },
+      }
+
+      window.chrome.webview.addEventListener('message', event => {
+        const data = event.data
+        if (!data.command) {
+          alert('command not found')
+          return
+        }
+
+        const handler = commandHandlers[data.command]
+        if (!handler) {
+          alert('handler not found')
+          return
+        }
+        handler(data)
+      })
+    </script>
+  </body>
+</html>

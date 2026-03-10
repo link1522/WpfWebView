@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System.Text.Json;
+using System.Windows;
 
 namespace WpfWebView;
 
@@ -22,23 +23,18 @@ public partial class MainWindow : Window
 
     private async void Window_Loaded(object sender, RoutedEventArgs e)
     {
-        webView.Source = new Uri("https://example.com");
+        webView.Source = new Uri("http://localhost:5173");
         await webView.EnsureCoreWebView2Async();
+        webView.CoreWebView2.AddHostObjectToScript("bridge", new JSBridge());
     }
 
-    private void Button_Test_1(object sender, RoutedEventArgs e)
+    private void Button_Show_Alert(object sender, RoutedEventArgs e)
     {
-        new Thread(() =>
-        {
-            MessageBox.Show("Hi");
-        }).Start();
+        webView.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(new { command = "show-alert", message = "message from wpf" }));
     }
 
-    private void Button_Test_2(object sender, RoutedEventArgs e)
+    private void Button_Clear_Message(object sender, RoutedEventArgs e)
     {
-        new Thread(() =>
-        {
-            MessageBox.Show("Hi 2");
-        }).Start();
+        webView.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(new { command = "clear-message" }));
     }
 }
